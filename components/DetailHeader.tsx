@@ -122,8 +122,7 @@ const styles = StyleSheet.create({
   // below it. The hero is the one element on the screen that should.
   //
   // `pointerEvents` belongs in the style rather than in a prop of the same
-  // name. React Native deprecated the prop form, and react-native-web reports
-  // it on every render.
+  // name. React Native deprecated the prop form.
   header: {
     position: 'absolute',
     top: 0,

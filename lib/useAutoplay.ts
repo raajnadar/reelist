@@ -97,7 +97,7 @@ export function useAutoplay(available: boolean, active: number, advance: () => v
     onCardHold: setPress,
     /** For each card, the same as `onCardHold`. */
     onCardHover: setPointer,
-    /** On the web, for the list. See useWebListScroll. */
+    /** On the web, for the momentum events of the list. */
     onListMoving: setMoving,
   }
 }
