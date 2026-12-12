@@ -34,7 +34,7 @@ export function TrailerPlayer({ videoKey, width, height }: TrailerPlayerProps) {
 }
 
 // A plain object, not StyleSheet.create: these are DOM styles on a DOM element,
-// and react-native-web does not resolve a registered style for one.
+// and the React Native style types have no `border`.
 const styles = {
   player: { border: 'none', backgroundColor: '#000000' },
 } as const

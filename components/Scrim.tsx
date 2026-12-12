@@ -96,8 +96,7 @@ export function Scrim({
 
 const styles = StyleSheet.create({
   // `pointerEvents` sits in the style rather than in a prop of the same name:
-  // React Native deprecated the prop form, and react-native-web reports it on
-  // every render.
+  // React Native deprecated the prop form.
   scrim: {
     position: 'absolute',
     top: 0,

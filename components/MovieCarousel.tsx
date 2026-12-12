@@ -15,7 +15,6 @@ import type { Movie } from '../lib/types'
 import { useActiveSlot } from '../lib/useActiveSlot'
 import { useAutoplay } from '../lib/useAutoplay'
 import { useContentWidth } from '../lib/useContentWidth'
-import { releaseSnap, useWebListScroll } from '../lib/useWebListScroll'
 import { CarouselBackdrop } from './CarouselBackdrop'
 import { CarouselCaption } from './CarouselCaption'
 import {
@@ -89,8 +88,9 @@ export function carouselGeometry(width: number, height: number) {
  * The `cardWidth` of `carouselGeometry` as CSS, for the still card of the
  * static web page. The server has no window to measure, but the browser has.
  * `vw` is the content width here: until hydration ends the navigation is the
- * bottom bar, never the rail or the drawer. `dvh` because react-native-web
- * measures the visual viewport.
+ * bottom bar, never the rail or the drawer. `dvh` because the web window
+ * height is `window.innerHeight`, which follows the browser toolbar, as `dvh`
+ * does.
  */
 const STILL_CARD_WIDTH =
   `min(calc(100vw - ${2 * (CAROUSEL_PEEK + CAROUSEL_SPACING)}px), max(${CAROUSEL_MIN_CARD_WIDTH}px, min(${CAROUSEL_MAX_CARD_WIDTH}px, calc(100dvh * ${CAROUSEL_POSTER_SHARE} * 2 / 3))))` as DimensionValue
@@ -136,7 +136,6 @@ export function MovieCarousel({ title, movies }: { title: string; movies: Movie[
   const step = (direction: -1 | 1) => {
     const list = listRef.current
     if (!list || count < 2) return
-    releaseSnap(list)
     let from = target.current ?? active
     // Fifty copies out, the reader is at an end. The same film in the middle
     // copy has the same cards on both sides, so the jump there cannot be seen.
@@ -149,22 +148,6 @@ export function MovieCarousel({ title, movies }: { title: string; movies: Movie[
   }
 
   const autoplay = useAutoplay(count > 1, active, () => step(1))
-
-  // The web list fires no drag events. A touch or a wheel there is the drag.
-  useWebListScroll(listRef, snap > 0, {
-    onTouch: (down) => {
-      if (down) {
-        target.current = null
-        autoplay.dragHandlers.onScrollBeginDrag()
-      } else {
-        autoplay.dragHandlers.onScrollEndDrag()
-      }
-    },
-    onWheel: () => {
-      target.current = null
-    },
-    onMoving: autoplay.onListMoving,
-  })
 
   /*
     On the web only the centred card is a tab stop. Each card is a link, and
@@ -202,8 +185,19 @@ export function MovieCarousel({ title, movies }: { title: string; movies: Movie[
     dragged.current = false
     haptic('select')
   }, [active])
+  /*
+    On the web the autoplay also holds while the list moves after a release,
+    a wheel, a key or a step. At rest no step is on its way, so a step that a
+    wheel cut short leaves no target. The web has no drag for a wheel.
+  */
+  const onMomentumScrollBegin = () => {
+    if (Platform.OS === 'web') autoplay.onListMoving(true)
+  }
   const onMomentumScrollEnd = () => {
     dragged.current = false
+    if (Platform.OS !== 'web') return
+    autoplay.onListMoving(false)
+    target.current = null
   }
 
   const onScrollBeginDrag = () => {
@@ -240,7 +234,6 @@ export function MovieCarousel({ title, movies }: { title: string; movies: Movie[
     scrollX.set(offset)
     // On the first mount `initialScrollIndex` moves the list.
     if (mounting) return
-    releaseSnap(listRef.current)
     listRef.current?.scrollToOffset({ offset, animated: false })
   }, [snap, start, scrollX])
 
@@ -316,6 +309,7 @@ export function MovieCarousel({ title, movies }: { title: string; movies: Movie[
             onScroll={onScroll}
             onScrollBeginDrag={onScrollBeginDrag}
             onScrollEndDrag={autoplay.dragHandlers.onScrollEndDrag}
+            onMomentumScrollBegin={onMomentumScrollBegin}
             onMomentumScrollEnd={onMomentumScrollEnd}
             showsHorizontalScrollIndicator={false}
             initialScrollIndex={start}

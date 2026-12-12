@@ -2,7 +2,7 @@ import { useIsFocused } from 'expo-router'
 import { useEffect, useEffectEvent } from 'react'
 import { Platform } from 'react-native'
 
-/** What react-native-web hands `onKeyDown`. Native never calls it. */
+/** What the web runtime hands `onKeyDown`. Native never calls it. */
 export type KeyDownEvent = {
   nativeEvent: {
     key?: string
@@ -33,10 +33,8 @@ const isField = (target: EventTarget | null) =>
  * `document` in the capture phase, and one press closes one layer. A key held
  * with Ctrl, Cmd, or Alt is a browser shortcut, and is left alone.
  *
- * A key typed in a field belongs to the field: `/` there types a slash. A
- * React Native `TextInput` on the web stops each key it gets before it
- * reaches `window`, so a screen with a field reads Escape from the field's
- * `onKeyPress` too.
+ * A key typed in a field belongs to the field: `/` there types a slash. So a
+ * screen with a field also reads Escape from the field's `onKeyPress`.
  */
 export function useWebKey(
   key: string,

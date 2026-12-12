@@ -13,6 +13,7 @@ import { profileUrl } from '../lib/images'
 import { RemoteImage } from './RemoteImage'
 import { cascadeWindow, entranceTransition } from '../lib/motion'
 import type { CastMember } from '../lib/types'
+import { useNativeFontScale } from '../lib/useNativeFontScale'
 
 // Narrower than CARD_WIDTH in MovieCard. A headshot carries a name and a role
 // rather than a title and a rating, and a poster-width card would fit three
@@ -34,6 +35,7 @@ type Props = {
 
 export function CastCard({ member, index = 0, progress }: Props) {
   const theme = useTheme()
+  const fontScale = useNativeFontScale()
   const uri = profileUrl(member.profile_path)
 
   // The hook runs either way — a hook cannot be conditional — so a resting 1
@@ -117,16 +119,19 @@ export function CastCard({ member, index = 0, progress }: Props) {
             </Card.Media>
 
             <Card.Content>
-              {/* Both lines hold a fixed height, for the reason MovieCard's title
-            does: numberOfLines caps the text but reserves no space, and a row
-            of cards sized by their longest name goes ragged along the bottom.
-            The role line needs it more than the name does — TMDB sends an empty
-            character for an uncredited part, and an empty Typography collapses
-            to nothing. */}
+              {/* Both lines hold a minimum height, for the reason MovieCard's
+            title does: numberOfLines caps the text but reserves no space, and a
+            row of cards sized by their longest name goes ragged along the
+            bottom. The role line needs it more than the name does — TMDB sends
+            an empty character for an uncredited part, and an empty Typography
+            collapses to nothing. */}
               <Typography
                 variant="labelLargeEmphasized"
                 numberOfLines={2}
-                style={{ height: theme.typography.labelLargeEmphasized.lineHeight * 2 }}
+                style={{
+                  minHeight:
+                    theme.typography.labelLargeEmphasized.lineHeight * 2 * fontScale,
+                }}
               >
                 {member.name}
               </Typography>
@@ -135,7 +140,7 @@ export function CastCard({ member, index = 0, progress }: Props) {
                 variant="labelSmall"
                 color={theme.colors.onSurfaceVariant}
                 numberOfLines={1}
-                style={{ height: theme.typography.labelSmall.lineHeight }}
+                style={{ minHeight: theme.typography.labelSmall.lineHeight * fontScale }}
               >
                 {member.character}
               </Typography>

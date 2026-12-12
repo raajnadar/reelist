@@ -102,8 +102,8 @@ const HERO_HEIGHT_SHARE = 0.55
  * The compact hero height as CSS, for the static web page. The export server
  * has no window, so the width is 0 there and while the page hydrates, and the
  * hero would draw 0 high. The browser resolves this to the height a phone
- * gets after hydration. `dvh` because react-native-web measures the visual
- * viewport.
+ * gets after hydration. `dvh` because the web window height is
+ * `window.innerHeight`, which follows the browser toolbar, as `dvh` does.
  */
 const SERVER_HERO_HEIGHT =
   `min(calc(100vw * ${HERO_ASPECT.compact}), calc(100dvh * ${HERO_HEIGHT_SHARE}))` as DimensionValue
