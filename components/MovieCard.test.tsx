@@ -1,5 +1,5 @@
 import { fireEvent } from '@testing-library/react-native'
-import { StyleSheet } from 'react-native'
+import { Dimensions, StyleSheet } from 'react-native'
 import { renderWithProviders } from '../lib/test-utils'
 import type { Movie } from '../lib/types'
 import { MovieCard } from './MovieCard'
@@ -113,6 +113,26 @@ describe('the text', () => {
     // A reserved box, not a collapsed one.
     expect(shortStyle.minHeight).toBeGreaterThan(0)
     expect(shortStyle.height).toBeUndefined()
+  })
+
+  /**
+   * The text's line height grows with the system text size. A reserve that
+   * did not grow made a card with a one-line title 14 pt shorter than its
+   * neighbours at the largest standard size on iOS.
+   */
+  it('grows the title reserve with the system text size', () => {
+    const reserveAt = (fontScale: number) => {
+      jest
+        .spyOn(Dimensions, 'get')
+        .mockReturnValue({ width: 402, height: 874, scale: 3, fontScale } as never)
+      const screen = renderWithProviders(<MovieCard movie={movie} />)
+      const { minHeight } = StyleSheet.flatten(screen.getByText('Fight Club').props.style)
+      screen.unmount()
+      jest.restoreAllMocks()
+      return minHeight as number
+    }
+
+    expect(reserveAt(1.5)).toBe(reserveAt(1) * 1.5)
   })
 })
 

@@ -13,6 +13,7 @@ import { profileUrl } from '../lib/images'
 import { RemoteImage } from './RemoteImage'
 import { cascadeWindow, entranceTransition } from '../lib/motion'
 import type { CastMember } from '../lib/types'
+import { useNativeFontScale } from '../lib/useNativeFontScale'
 
 // Narrower than CARD_WIDTH in MovieCard. A headshot carries a name and a role
 // rather than a title and a rating, and a poster-width card would fit three
@@ -34,6 +35,7 @@ type Props = {
 
 export function CastCard({ member, index = 0, progress }: Props) {
   const theme = useTheme()
+  const fontScale = useNativeFontScale()
   const uri = profileUrl(member.profile_path)
 
   // The hook runs either way — a hook cannot be conditional — so a resting 1
@@ -127,7 +129,8 @@ export function CastCard({ member, index = 0, progress }: Props) {
                 variant="labelLargeEmphasized"
                 numberOfLines={2}
                 style={{
-                  minHeight: theme.typography.labelLargeEmphasized.lineHeight * 2,
+                  minHeight:
+                    theme.typography.labelLargeEmphasized.lineHeight * 2 * fontScale,
                 }}
               >
                 {member.name}
@@ -137,7 +140,7 @@ export function CastCard({ member, index = 0, progress }: Props) {
                 variant="labelSmall"
                 color={theme.colors.onSurfaceVariant}
                 numberOfLines={1}
-                style={{ minHeight: theme.typography.labelSmall.lineHeight }}
+                style={{ minHeight: theme.typography.labelSmall.lineHeight * fontScale }}
               >
                 {member.character}
               </Typography>

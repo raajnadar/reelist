@@ -16,6 +16,7 @@ import { FlatList, StyleSheet, View, type ViewInstance } from 'react-native'
 import { cascadeWindow, LIFT_SPACE } from '../lib/motion'
 import type { Video } from '../lib/types'
 import { useServerPainted } from '../lib/useServerPainted'
+import { useNativeFontScale } from '../lib/useNativeFontScale'
 import { STILL_WIDTH } from './GalleryRow'
 
 /** The shape of the frame YouTube plays in. */
@@ -94,6 +95,7 @@ function VideoCard({
   progress: SharedValue<number>
 }) {
   const theme = useTheme()
+  const fontScale = useNativeFontScale()
   const router = useRouter()
 
   const entrance = useInterpolatedStyle(
@@ -135,7 +137,10 @@ function VideoCard({
             <Typography
               variant="labelLargeEmphasized"
               numberOfLines={2}
-              style={{ minHeight: theme.typography.labelLargeEmphasized.lineHeight * 2 }}
+              style={{
+                minHeight:
+                  theme.typography.labelLargeEmphasized.lineHeight * 2 * fontScale,
+              }}
             >
               {video.name}
             </Typography>

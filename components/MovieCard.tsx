@@ -20,6 +20,7 @@ import { POSTER_W342, posterUrl } from '../lib/images'
 import { linkPreviewSupported } from '../lib/linkPreview'
 import type { Movie } from '../lib/types'
 import { useFilmActions } from '../lib/useFilmActions'
+import { useNativeFontScale } from '../lib/useNativeFontScale'
 
 export const CARD_WIDTH = 160
 
@@ -51,6 +52,7 @@ type Props = {
 
 export function MovieCard({ movie, index = 0, progress, dismissTo, selection }: Props) {
   const theme = useTheme()
+  const fontScale = useNativeFontScale()
   const uri = posterUrl(movie.poster_path)
 
   /*
@@ -194,13 +196,16 @@ export function MovieCard({ movie, index = 0, progress, dismissTo, selection }: 
             so without a minimum a short title makes a shorter card, and a
             horizontal row of cards ends up ragged along the bottom. The height
             comes from the theme, so a change to the type scale keeps the two
-            lines. It is a minimum, not a fixed height: a larger font setting
-            scales the line height of the text but not this number, and a fixed
-            box cuts the second line in half. */}
+            lines, and on a phone it grows with the system text size, as the
+            text does. It is a minimum, not a fixed height: on web the text
+            grows with the browser font size and this number does not (see
+            useNativeFontScale), and a fixed box cuts the second line in half. */}
         <Typography
           variant="labelLargeEmphasized"
           numberOfLines={2}
-          style={{ minHeight: theme.typography.labelLargeEmphasized.lineHeight * 2 }}
+          style={{
+            minHeight: theme.typography.labelLargeEmphasized.lineHeight * 2 * fontScale,
+          }}
         >
           {movie.title}
         </Typography>
