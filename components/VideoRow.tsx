@@ -131,11 +131,11 @@ function VideoCard({
           </Card.Media>
 
           <Card.Content>
-            {/* A fixed height, for the reason CastCard gives. */}
+            {/* A minimum height, for the reason CastCard gives. */}
             <Typography
               variant="labelLargeEmphasized"
               numberOfLines={2}
-              style={{ height: theme.typography.labelLargeEmphasized.lineHeight * 2 }}
+              style={{ minHeight: theme.typography.labelLargeEmphasized.lineHeight * 2 }}
             >
               {video.name}
             </Typography>

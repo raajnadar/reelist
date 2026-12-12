@@ -94,22 +94,25 @@ describe('the text', () => {
    * The check compares a short title against a long one instead of asserting a
    * number, so it holds when the type scale changes and fails if either title
    * stops reserving the same height.
+   *
+   * The reserve is a minimum. A fixed height cut the second line in half at a
+   * larger font setting, because the text's line height scales and the box
+   * did not.
    */
   it('reserves the same title height for a short and a long title', () => {
     const short = renderWithProviders(<MovieCard movie={movie} />)
-    const shortHeight = StyleSheet.flatten(
-      short.getByText('Fight Club').props.style,
-    ).height
+    const shortStyle = StyleSheet.flatten(short.getByText('Fight Club').props.style)
 
     short.unmount()
 
     const longTitle = 'The Lord of the Rings: The Fellowship of the Ring Extended Edition'
     const long = renderWithProviders(<MovieCard movie={{ ...movie, title: longTitle }} />)
-    const longHeight = StyleSheet.flatten(long.getByText(longTitle).props.style).height
+    const longStyle = StyleSheet.flatten(long.getByText(longTitle).props.style)
 
-    expect(shortHeight).toBe(longHeight)
+    expect(shortStyle.minHeight).toBe(longStyle.minHeight)
     // A reserved box, not a collapsed one.
-    expect(shortHeight).toBeGreaterThan(0)
+    expect(shortStyle.minHeight).toBeGreaterThan(0)
+    expect(shortStyle.height).toBeUndefined()
   })
 })
 

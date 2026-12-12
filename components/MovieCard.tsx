@@ -189,15 +189,18 @@ export function MovieCard({ movie, index = 0, progress, dismissTo, selection }: 
       </Card.Media>
 
       <Card.Content>
-        {/* The title box is always two lines tall, even when the title needs
-            one. numberOfLines caps the text but reserves no space, so without
-            a fixed height a short title makes a shorter card, and a horizontal
-            row of cards ends up ragged along the bottom. The height comes from
-            the theme, so a change to the type scale keeps the two lines. */}
+        {/* The title box is always at least two lines tall, even when the
+            title needs one. numberOfLines caps the text but reserves no space,
+            so without a minimum a short title makes a shorter card, and a
+            horizontal row of cards ends up ragged along the bottom. The height
+            comes from the theme, so a change to the type scale keeps the two
+            lines. It is a minimum, not a fixed height: a larger font setting
+            scales the line height of the text but not this number, and a fixed
+            box cuts the second line in half. */}
         <Typography
           variant="labelLargeEmphasized"
           numberOfLines={2}
-          style={{ height: theme.typography.labelLargeEmphasized.lineHeight * 2 }}
+          style={{ minHeight: theme.typography.labelLargeEmphasized.lineHeight * 2 }}
         >
           {movie.title}
         </Typography>

@@ -164,9 +164,7 @@ it('opens the documentation', async () => {
 
   fireEvent.press(screen.getByText('RootNative UI documentation'))
 
-  await waitFor(() =>
-    expect(openURL).toHaveBeenCalledWith('https://rootnative.github.io/ui/'),
-  )
+  await waitFor(() => expect(openURL).toHaveBeenCalledWith('https://rootnative.org/ui/'))
 })
 
 it('opens this app on GitHub', async () => {
@@ -207,8 +205,8 @@ it('opens the privacy policy in the app, under the sheet', () => {
 })
 
 it('opens each package where its source is', async () => {
-  // The URL is the package's own `homepage`, not a copy written here, so a
-  // package that moves takes its link with it. Inertia is deliberately checked
+  // The URL comes from the package's own `repository` field, not a copy written
+  // here, so a package that moves takes its link with it. Inertia is deliberately checked
   // beside the other two: it lives in a different repository, and a list that
   // pointed all three at one would state something untrue.
   const screen = renderWithProviders(<AboutScreen />)
