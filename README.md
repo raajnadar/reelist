@@ -193,7 +193,7 @@ Read the full design notes in [docs/architecture.md](docs/architecture.md) and
 | Layer    | Technology                                                                                                             |
 | -------- | ---------------------------------------------------------------------------------------------------------------------- |
 | App      | Expo SDK 58, Expo Router, React Native 0.88, React 19, TypeScript                                                      |
-| UI       | [RootNative UI](https://rootnative.github.io/ui/): `@rootnative/core`, `@rootnative/components`, `@rootnative/inertia` |
+| UI       | [RootNative UI](https://rootnative.org/ui/): `@rootnative/core`, `@rootnative/components`, `@rootnative/inertia` |
 | Images   | `expo-image`, with a memory cache and a load fade                                                                      |
 | Proxy    | Vercel Functions, with an Upstash Redis rate limit                                                                     |
 | Web      | A static export, prerendered film pages, and `@rootnative/seo` checks                                                  |
@@ -215,7 +215,7 @@ Read the full design notes in [docs/architecture.md](docs/architecture.md) and
 - Film data and images come from [TMDB](https://www.themoviedb.org/). This
   product uses the TMDB API but is not endorsed or certified by TMDB.
 - Trailers play from YouTube.
-- [RootNative UI](https://rootnative.github.io/ui/) draws every screen.
+- [RootNative UI](https://rootnative.org/ui/) draws every screen.
 
 ## 📄 License
 

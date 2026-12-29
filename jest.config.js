@@ -84,6 +84,15 @@ const domProject = {
   preset: 'jest-expo/web',
   cacheDirectory,
   testMatch: ['<rootDir>/{app,components,lib}/**/*.dom.test.ts?(x)'],
+  // The preset maps `react-native` to react-native-web. The web build runs on
+  // `@rootnative/web` (see metro.config.js), so the tests run on it too. It
+  // ships ESM, so it needs the Babel pass of the app project.
+  moduleNameMapper: {
+    '^react-native$': '@rootnative/web-expo',
+    '^react-native-web$': '@rootnative/web-expo',
+    '^react-native-web/(.*)$': '@rootnative/web-expo/$1',
+  },
+  transformIgnorePatterns: appProject.transformIgnorePatterns,
   // `renderHook` renders through `react-test-renderer`, which logs a
   // deprecation error unless this flag is set. The React Native setup sets it
   // for the app project.

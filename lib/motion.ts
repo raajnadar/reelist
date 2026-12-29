@@ -198,7 +198,7 @@ export function cascadeWindow(index: number, step = 0.08, span = 0.5, max = 6) {
  * Two rules follow from it, and both matter:
  *
  * 1. A horizontal row pads its content by this much. Its scroller clips the
- *    vertical axis — react-native-web gives it `overflowY: hidden` — so a card
+ *    vertical axis — the web runtime gives it `overflowY: hidden` — so a card
  *    with no room above it comes back with its top corners cut off flat.
  * 2. Nothing sits closer to a card than this. The space has to be real space:
  *    padding that a negative margin pulls back leaves the clipping fixed, but

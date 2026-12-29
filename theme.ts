@@ -1,4 +1,4 @@
-import type { Theme } from '@rootnative/core'
+import type { MaterialTheme } from '@rootnative/core'
 import { createMaterialTheme } from '@rootnative/core/create-theme'
 
 /**
@@ -36,10 +36,12 @@ export const NAVIGATION_CONTAINER = {
   dark: tinted.darkTheme.colors.surfaceContainer,
 } as const
 
-const secondaryRoles = (colors: Theme['colors']): Partial<Theme['colors']> =>
+const secondaryRoles = (
+  colors: MaterialTheme['colors'],
+): Partial<MaterialTheme['colors']> =>
   Object.fromEntries(Object.entries(colors).filter(([role]) => /secondary/i.test(role)))
 
-export const lightTheme: Theme = {
+export const lightTheme: MaterialTheme = {
   ...generated.lightTheme,
   colors: { ...generated.lightTheme.colors, ...secondaryRoles(muted.lightTheme.colors) },
 }
@@ -49,7 +51,7 @@ export const lightTheme: Theme = {
  * hue. The app uses a stronger red instead. It keeps 4.5:1 on the highest
  * dark surface, and `onPrimary` keeps 5.8:1 on it.
  */
-export const darkTheme: Theme = {
+export const darkTheme: MaterialTheme = {
   ...generated.darkTheme,
   colors: {
     ...generated.darkTheme.colors,

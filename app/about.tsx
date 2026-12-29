@@ -34,7 +34,7 @@ import { useGoBack } from '../lib/useGoBack'
 
 export const generateMetadata = () => metadataFor(noindexMeta('About'))
 
-const DOCS_URL = 'https://rootnative.github.io/ui/'
+const DOCS_URL = 'https://rootnative.org/ui/'
 const SOURCE_URL = 'https://github.com/raajnadar/reelist'
 const TMDB_URL = 'https://www.themoviedb.org/'
 
@@ -76,6 +76,15 @@ const SCRIM_OPACITY = 0.32
 const ABOUT_HOST = 'about'
 
 /**
+ * The web link to the repository of a package. Not its `homepage`: a package
+ * can point that at its docs site, as the ui packages do, and the list below
+ * promises the source.
+ */
+function repoUrl(pkg: { repository: { url: string } }) {
+  return pkg.repository.url.replace(/^git\+/, '').replace(/\.git$/, '')
+}
+
+/**
  * The three packages, and the version of each one that is running.
  *
  * The version is read from the package rather than written here. All three
@@ -86,13 +95,13 @@ const PACKAGES: { name: string; version: string; repo: string; role: string }[] 
   {
     name: '@rootnative/core',
     version: corePackage.version,
-    repo: corePackage.homepage,
+    repo: repoUrl(corePackage),
     role: 'The theme: colour, type, spacing, and corners.',
   },
   {
     name: '@rootnative/components',
     version: componentsPackage.version,
-    repo: componentsPackage.homepage,
+    repo: repoUrl(componentsPackage),
     role: 'The parts: buttons, cards, chips, dialogs, and more.',
   },
   {
@@ -100,7 +109,7 @@ const PACKAGES: { name: string; version: string; repo: string; role: string }[] 
     version: inertiaPackage.version,
     // A different repository from the two above, which is worth showing rather
     // than flattening: the animation layer ships on its own release cycle.
-    repo: inertiaPackage.homepage,
+    repo: repoUrl(inertiaPackage),
     role: 'The movement: every fade, slide, and press.',
   },
 ]

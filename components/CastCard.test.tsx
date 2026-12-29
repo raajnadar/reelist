@@ -81,18 +81,18 @@ describe('the text', () => {
    */
   it('reserves the same name height for a short and a long name', () => {
     const short = renderWithProviders(<CastCard member={member} />)
-    const shortHeight = StyleSheet.flatten(
-      short.getByText('Edward Norton').props.style,
-    ).height
+    const shortStyle = StyleSheet.flatten(short.getByText('Edward Norton').props.style)
 
     short.unmount()
 
     const longName = 'Helena Bonham Carter de Something Else'
     const long = renderWithProviders(<CastCard member={{ ...member, name: longName }} />)
-    const longHeight = StyleSheet.flatten(long.getByText(longName).props.style).height
+    const longStyle = StyleSheet.flatten(long.getByText(longName).props.style)
 
-    expect(shortHeight).toBe(longHeight)
-    expect(shortHeight).toBeGreaterThan(0)
+    expect(shortStyle.minHeight).toBe(longStyle.minHeight)
+    expect(shortStyle.minHeight).toBeGreaterThan(0)
+    // A minimum, for the reason the MovieCard test gives.
+    expect(shortStyle.height).toBeUndefined()
   })
 
   /**
@@ -104,14 +104,14 @@ describe('the text', () => {
     const named = renderWithProviders(<CastCard member={member} />)
     const namedHeight = StyleSheet.flatten(
       named.getByTestId('cast-character').props.style,
-    ).height
+    ).minHeight
 
     named.unmount()
 
     const blank = renderWithProviders(<CastCard member={{ ...member, character: '' }} />)
     const blankHeight = StyleSheet.flatten(
       blank.getByTestId('cast-character').props.style,
-    ).height
+    ).minHeight
 
     expect(blankHeight).toBe(namedHeight)
     expect(blankHeight).toBeGreaterThan(0)

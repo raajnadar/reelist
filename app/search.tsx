@@ -53,8 +53,7 @@ const ICON_SIZE = 24
  * layers the spec draws it with.
  *
  * A `boxShadow` string rather than the theme's `elevation.level3`. That token
- * is the `shadow*` set of props, which react-native-web now reports as
- * deprecated on every render, and `boxShadow` draws the same on the web and
+ * is the `shadow*` set of props, and `boxShadow` draws the same on the web and
  * on the new architecture. Inertia carries it as a static style.
  */
 const PILL_SHADOW = '0 1px 3px rgba(0, 0, 0, 0.3), 0 4px 8px 3px rgba(0, 0, 0, 0.15)'
@@ -298,8 +297,8 @@ function SearchScreen() {
                 returnKeyType="search"
                 autoCorrect={false}
                 autoCapitalize="none"
-                // On the web the field stops each key it gets, so the Escape of
-                // the screen below never hears a key pressed here.
+                // useWebKey leaves each key typed in a field to the field, so the
+                // field reads its own Escape.
                 onKeyPress={(event) => {
                   if (event.nativeEvent.key === 'Escape') dismiss()
                 }}

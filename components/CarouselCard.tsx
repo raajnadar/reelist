@@ -17,7 +17,6 @@ import {
   View,
   type DimensionValue,
   type PointerEvent,
-  type ViewStyle,
 } from 'react-native'
 import { cardLabel } from '../lib/format'
 import { RemoteImage } from './RemoteImage'
@@ -109,17 +108,6 @@ const RING_OFFSET = 2
 const RING_OUTSET = RING_OFFSET + RING_WIDTH
 
 const ARROW_STEPS: Record<string, -1 | 1> = { ArrowLeft: -1, ArrowRight: 1 }
-
-/**
- * On the web each slot is a CSS snap area, because react-native-web ignores
- * `snapToInterval`. The centre of the slot snaps to the centre of the list,
- * and one swipe moves one slot, as `disableIntervalMomentum` does on native.
- * The React Native types do not list these properties.
- */
-const SNAP_AREA =
-  Platform.OS === 'web'
-    ? ({ scrollSnapAlign: 'center', scrollSnapStop: 'always' } as unknown as ViewStyle)
-    : null
 
 /** The element of a card. On the web it is the anchor. */
 export type CardElement = { focus: (options?: FocusOptions) => void }
@@ -229,7 +217,7 @@ export const CarouselCard = memo(function CarouselCard({
   }
 
   return (
-    <View style={[styles.slot, SNAP_AREA, { width }]}>
+    <View style={[styles.slot, { width }]}>
       {/* The hover is on the scaled view, so it covers the poster as drawn. */}
       <Motion.View
         style={scaleStyle}

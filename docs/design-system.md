@@ -1,6 +1,6 @@
 # Built with RootNative UI
 
-[RootNative UI](https://rootnative.github.io/ui/) draws every part of Reelist.
+[RootNative UI](https://rootnative.org/ui/) draws every part of Reelist.
 This page explains how the app uses it: the settings sheet, the themes, the film
 colours, the motion, the navigation, and the button sizes.
 
@@ -17,7 +17,7 @@ colours, the motion, the navigation, and the button sizes.
 
 The settings sheet, at [app/about.tsx](../app/about.tsx), opens from the settings
 button in the home header. The light and dark control comes first. Below it, a
-short "about" part names [RootNative UI](https://rootnative.github.io/ui/), the
+short "about" part names [RootNative UI](https://rootnative.org/ui/), the
 three packages that draw the app, and the version of each one.
 
 ### It is a modal, drawn by the app

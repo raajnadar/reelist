@@ -1,9 +1,9 @@
-import { ThemeProvider, type Theme } from '@rootnative/core'
+import { ThemeProvider, type MaterialTheme } from '@rootnative/core'
 import { createMaterialTheme } from '@rootnative/core/create-theme'
 import { useMemo, type ReactNode } from 'react'
 import { darkTheme, lightTheme, FILM_SCHEME_OPTIONS } from '../theme'
 
-type ThemePair = { light: Theme; dark: Theme }
+type ThemePair = { light: MaterialTheme; dark: MaterialTheme }
 
 const APP_THEMES: ThemePair = { light: lightTheme, dark: darkTheme }
 

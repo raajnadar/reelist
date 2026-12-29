@@ -9,15 +9,8 @@ import {
 } from '@rootnative/inertia'
 import { useGestureLayer } from '@rootnative/inertia/gesture-layer'
 import { useState, type ReactNode } from 'react'
-import {
-  Platform,
-  Pressable,
-  StyleSheet,
-  View,
-  type LayoutChangeEvent,
-} from 'react-native'
+import { Pressable, StyleSheet, View, type LayoutChangeEvent } from 'react-native'
 import type { SharedValue } from 'react-native-reanimated'
-import type { KeyDownEvent } from '../lib/useWebKey'
 
 export const FLOATING_BAR_HEIGHT = 64
 const SHRUNK_HEIGHT = 48
@@ -180,15 +173,6 @@ function BarItem({ item, selected, onPress, onFocus, testID }: ItemProps) {
   )
   const ringStyle = useInterpolatedStyle(states.focusVisible, { opacity: [0, 1] })
 
-  // react-native-web presses a tab on Enter only. The library's items take
-  // Space as well, as a tab does in a browser.
-  const onKeyDown = (event: KeyDownEvent) => {
-    if (event.nativeEvent.key !== ' ' || event.nativeEvent.repeat) return
-    event.preventDefault?.()
-    onPress()
-  }
-  const keyProps = Platform.OS === 'web' ? ({ onKeyDown } as const) : {}
-
   const icon = (
     <Icon
       source={selected && item.selectedIcon !== undefined ? item.selectedIcon : item.icon}
@@ -208,7 +192,6 @@ function BarItem({ item, selected, onPress, onFocus, testID }: ItemProps) {
         handlers.onFocus(event)
         onFocus()
       }}
-      {...keyProps}
       style={styles.item}
     >
       <Motion.View
