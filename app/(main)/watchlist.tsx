@@ -1,4 +1,4 @@
-import { AppBar } from '@rootnative/components/appbar'
+import { AppBar, type AppBarAction } from '@rootnative/components/appbar'
 import { Divider } from '@rootnative/components/divider'
 import { Menu } from '@rootnative/components/menu'
 import { LinearProgress } from '@rootnative/components/progress'
@@ -221,30 +221,25 @@ function WatchlistScreen() {
     )
   }
 
-  const selectActions = (
-    <View style={styles.actions}>
-      <TooltipIconButton
-        icon={allPicked ? 'select-off' : 'select-all'}
-        variant="standard"
-        accessibilityLabel={allPicked ? 'Select none' : 'Select all'}
-        onPress={toggleAll}
-      />
-      <TooltipIconButton
-        icon={tab === 'toWatch' ? 'eye-check-outline' : 'eye-off-outline'}
-        variant="standard"
-        accessibilityLabel={tab === 'toWatch' ? 'Mark as watched' : 'Mark as not watched'}
-        disabled={!picked.length}
-        onPress={markPicked}
-      />
-      <TooltipIconButton
-        icon="delete-outline"
-        variant="standard"
-        accessibilityLabel="Remove from watchlist"
-        disabled={!picked.length}
-        onPress={removePicked}
-      />
-    </View>
-  )
+  const selectActions: AppBarAction[] = [
+    {
+      icon: allPicked ? 'select-off' : 'select-all',
+      accessibilityLabel: allPicked ? 'Select none' : 'Select all',
+      onPress: toggleAll,
+    },
+    {
+      icon: tab === 'toWatch' ? 'eye-check-outline' : 'eye-off-outline',
+      accessibilityLabel: tab === 'toWatch' ? 'Mark as watched' : 'Mark as not watched',
+      disabled: !picked.length,
+      onPress: markPicked,
+    },
+    {
+      icon: 'delete-outline',
+      accessibilityLabel: 'Remove from watchlist',
+      disabled: !picked.length,
+      onPress: removePicked,
+    },
+  ]
 
   const options = movies.length ? (
     <Menu
@@ -312,7 +307,7 @@ function WatchlistScreen() {
         }
         canGoBack
         onBackPress={goBack}
-        trailing={selecting ? selectActions : options}
+        {...(selecting ? { actions: selectActions } : { trailing: options })}
       />
 
       <Presence>
@@ -426,7 +421,6 @@ function WatchlistScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   fill: { flex: 1 },
-  actions: { flexDirection: 'row' },
   progress: { gap: 8, paddingTop: 16 },
   /*
     The top inset is inside the scroller, not above it: a vertical scroller
