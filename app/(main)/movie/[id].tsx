@@ -32,7 +32,13 @@ import { movieKey } from '../../../lib/resourceCache'
 import { missingFailure, type Failure } from '../../../lib/errors'
 import { useBarScroll } from '../../../lib/floatingBar'
 import { metadataFor, movieMeta, noindexMeta } from '../../../lib/head'
-import { BACKDROP_W780, POSTER_W500, backdropUrl, posterUrl } from '../../../lib/images'
+import {
+  BACKDROP_W780,
+  POSTER_W500,
+  backdropUrl,
+  heroFiles,
+  posterUrl,
+} from '../../../lib/images'
 import { STAGGER_INTERVAL } from '../../../lib/motion'
 import {
   fromSeed,
@@ -332,6 +338,7 @@ export default function MovieScreen() {
               <DetailHero
                 uri={artwork}
                 size={artworkSize}
+                files={heroFiles(movie.backdrop_path)}
                 title={movie.title}
                 height={heroFrame}
                 headerSpace={headerSpace}

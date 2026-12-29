@@ -18,7 +18,7 @@ import { filmCount } from '../../../lib/format'
 import { gridInset } from '../../../lib/grid'
 import { useBarScroll } from '../../../lib/floatingBar'
 import { collectionMeta, metadataFor, noindexMeta } from '../../../lib/head'
-import { BACKDROP_W780, backdropUrl } from '../../../lib/images'
+import { BACKDROP_W780, backdropUrl, heroFiles } from '../../../lib/images'
 import type { Collection } from '../../../lib/types'
 import { useContentWidth } from '../../../lib/useContentWidth'
 import { useResource } from '../../../lib/useResource'
@@ -136,6 +136,7 @@ export default function CollectionScreen() {
                   <DetailHero
                     uri={backdropUrl(collection.backdrop_path)}
                     size={BACKDROP_W780}
+                    files={heroFiles(collection.backdrop_path)}
                     title={collection.name}
                     height={heroHeight}
                     headerSpace={headerSpace}

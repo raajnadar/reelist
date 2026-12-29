@@ -1,4 +1,12 @@
-import { backdropUrl, logoUrl, posterUrl, profileUrl } from './images'
+import {
+  backdropUrl,
+  cardPosterFiles,
+  carouselPosterFiles,
+  heroFiles,
+  logoUrl,
+  posterUrl,
+  profileUrl,
+} from './images'
 
 // TMDB returns a path fragment, never a URL. The null case is the one that
 // matters: a film with no artwork must produce null so the caller can render a
@@ -25,6 +33,26 @@ describe('backdropUrl', () => {
 
   it('returns null when the film has no backdrop', () => {
     expect(backdropUrl(null)).toBeNull()
+  })
+})
+
+describe('the file lists for srcset', () => {
+  it.each([
+    ['a card', cardPosterFiles, [185, 342]],
+    ['the carousel', carouselPosterFiles, [342, 500]],
+    ['the masthead', heroFiles, [780, 1280]],
+  ])('gives %s one URL for each width', (_name, files, widths) => {
+    expect(files('/abc.jpg')).toEqual(
+      widths.map((width) => ({
+        source: `https://image.tmdb.org/t/p/w${width}/abc.jpg`,
+        width,
+      })),
+    )
+  })
+
+  it('gives no list when there is no artwork', () => {
+    expect(cardPosterFiles(null)).toBeUndefined()
+    expect(heroFiles(null)).toBeUndefined()
   })
 })
 

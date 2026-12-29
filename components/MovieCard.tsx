@@ -16,7 +16,7 @@ import { haptic } from '../lib/haptics'
 import { FilmMenu } from './FilmMenu'
 import { RemoteImage } from './RemoteImage'
 import { cascadeWindow, entranceTransition } from '../lib/motion'
-import { POSTER_W342, posterUrl } from '../lib/images'
+import { POSTER_W342, cardPosterFiles, posterUrl } from '../lib/images'
 import { linkPreviewSupported } from '../lib/linkPreview'
 import type { Movie } from '../lib/types'
 import { useFilmActions } from '../lib/useFilmActions'
@@ -166,6 +166,8 @@ export function MovieCard({ movie, index = 0, progress, dismissTo, selection }: 
             // The row recycles this view as it scrolls. See RemoteImage.
             recyclingKey={String(movie.id)}
             size={POSTER_W342}
+            files={cardPosterFiles(movie.poster_path)}
+            sizes={`${CARD_WIDTH}px`}
             style={styles.poster}
           />
         ) : (

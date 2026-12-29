@@ -2,7 +2,7 @@ import { Typography } from '@rootnative/components/typography'
 import { useTheme } from '@rootnative/core'
 import { Motion } from '@rootnative/inertia'
 import { StyleSheet, View, type DimensionValue } from 'react-native'
-import type { ImageSize } from '../lib/images'
+import { HERO_SIZES, type ImageFile, type ImageSize } from '../lib/images'
 import { useServerPainted } from '../lib/useServerPainted'
 import { RemoteImage } from './RemoteImage'
 import { Scrim, type ScrimStop } from './Scrim'
@@ -38,6 +38,8 @@ type Props = {
   uri: string | null
   /** The pixel size of that file. See RemoteImage. */
   size: ImageSize
+  /** More files of the backdrop, for a wide window. See RemoteImage. */
+  files?: ImageFile[]
   /** The film title, which names the artwork for a crawler and a screen reader. */
   title: string
   /** CSS on the static web page, before the window has a size. */
@@ -58,6 +60,7 @@ export function DetailHero({
   title,
   uri,
   size,
+  files,
   height,
   headerSpace,
   recyclingKey,
@@ -94,6 +97,8 @@ export function DetailHero({
             // The picture the screen is built around.
             priority="high"
             size={size}
+            files={files}
+            sizes={HERO_SIZES}
             style={styles.fill}
           />
         </Motion.View>

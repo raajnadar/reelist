@@ -113,6 +113,28 @@ describe('on the web', () => {
     expect(img.props.style).toMatchObject({ width: 'auto', height: 'auto', minHeight: 0 })
   })
 
+  it('lists the files for the browser to pick from', () => {
+    const [img] = renderWithProviders(
+      <RemoteImage
+        uri="https://image.tmdb.org/t/p/w342/a.jpg"
+        alt="Dune poster"
+        recyclingKey="42"
+        size={{ width: 342, height: 513 }}
+        files={[
+          { source: 'https://image.tmdb.org/t/p/w185/a.jpg', width: 185 },
+          { source: 'https://image.tmdb.org/t/p/w342/a.jpg', width: 342 },
+        ]}
+        sizes="160px"
+      />,
+    ).UNSAFE_root.findAll((node) => node.type === 'img')
+
+    expect(img.props).toMatchObject({
+      srcSet:
+        'https://image.tmdb.org/t/p/w185/a.jpg 185w, https://image.tmdb.org/t/p/w342/a.jpg 342w',
+      sizes: '160px',
+    })
+  })
+
   it('keeps expo-image for a picture with no size', () => {
     expect(imgs()).toHaveLength(0)
   })

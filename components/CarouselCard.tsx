@@ -20,7 +20,12 @@ import {
 } from 'react-native'
 import { cardLabel } from '../lib/format'
 import { RemoteImage } from './RemoteImage'
-import { POSTER_W500, posterUrl } from '../lib/images'
+import {
+  CAROUSEL_POSTER_SIZES,
+  POSTER_W500,
+  carouselPosterFiles,
+  posterUrl,
+} from '../lib/images'
 import type { Movie } from '../lib/types'
 import type { KeyDownEvent } from '../lib/useWebKey'
 
@@ -280,6 +285,8 @@ export const CarouselCard = memo(function CarouselCard({
                     // so its posters are the ones worth downloading first.
                     priority="high"
                     size={POSTER_W500}
+                    files={carouselPosterFiles(movie.poster_path)}
+                    sizes={CAROUSEL_POSTER_SIZES}
                     style={styles.picture}
                   />
                 </Motion.View>
@@ -327,6 +334,8 @@ export function CarouselStill({ movie, width }: { movie: Movie; width: Dimension
                 recyclingKey={String(movie.id)}
                 priority="high"
                 size={POSTER_W500}
+                files={carouselPosterFiles(movie.poster_path)}
+                sizes={CAROUSEL_POSTER_SIZES}
                 style={styles.picture}
               />
             ) : (

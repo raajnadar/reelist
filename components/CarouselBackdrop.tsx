@@ -3,8 +3,14 @@ import { Motion, useInterpolatedStyle, type SharedValue } from '@rootnative/iner
 import { Picture } from '@rootnative/seo/expo-image'
 import { Image } from 'expo-image'
 import { useEffect, useState } from 'react'
-import { Platform, StyleSheet, View } from 'react-native'
-import { POSTER_W500, posterUrl } from '../lib/images'
+import { PixelRatio, Platform, StyleSheet, View } from 'react-native'
+import {
+  CAROUSEL_POSTER_SIZES,
+  CAROUSEL_W500_DENSITY,
+  POSTER_W500,
+  carouselPosterFiles,
+  posterUrl,
+} from '../lib/images'
 import type { Movie } from '../lib/types'
 import { nearSlots } from '../lib/useActiveSlot'
 import { Scrim, type ScrimStop } from './Scrim'
@@ -14,6 +20,14 @@ const BLUR = 48
 
 /** Milliseconds a layer takes to dissolve in once its file arrives. */
 const FADE_MS = 300
+
+/**
+ * The file of a live layer: the one that the browser picked for the card, so
+ * the blur needs no second download. expo-image takes no `srcset`, so this
+ * repeats the choice of `CAROUSEL_POSTER_SIZES`.
+ */
+const layerSize = () =>
+  Platform.OS === 'web' && PixelRatio.get() < CAROUSEL_W500_DENSITY ? 'w342' : 'w500'
 
 /**
  * How far the colour runs on under the next row, in points. The fade then
@@ -131,6 +145,8 @@ function BackdropStill({ movie }: { movie: Movie }) {
       alt=""
       width={POSTER_W500.width}
       height={POSTER_W500.height}
+      srcSet={carouselPosterFiles(movie.poster_path)}
+      sizes={CAROUSEL_POSTER_SIZES}
       loading="eager"
       style={[styles.picture, styles.stillPicture]}
     />
@@ -156,7 +172,7 @@ function BackdropLayer({
     { opacity: [0, 1, 0] },
     { inputRange: [center - snap, center, center + snap] },
   )
-  const uri = posterUrl(movie.poster_path, 'w500')
+  const uri = posterUrl(movie.poster_path, layerSize())
 
   if (!uri) return null
 

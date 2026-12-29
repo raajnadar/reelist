@@ -2,7 +2,7 @@ import { Image, type ImageStyle } from 'expo-image'
 import { useTheme } from '@rootnative/core'
 import { Picture } from '@rootnative/seo/expo-image'
 import { Platform, type StyleProp } from 'react-native'
-import type { ImageSize } from '../lib/images'
+import type { ImageFile, ImageSize } from '../lib/images'
 
 /**
  * How long the picture takes to cross-dissolve in, in milliseconds.
@@ -49,6 +49,16 @@ type Props = {
    * Native ignores it.
    */
   size?: ImageSize
+  /**
+   * More files of the same picture. The browser picks one by `sizes` and the
+   * pixel density of the screen, before the script runs. Web only, with `size`.
+   *
+   * `sizes` must not change after hydration: the browser would download a
+   * second file.
+   */
+  files?: ImageFile[]
+  /** The width the picture shows at, as the HTML `sizes` attribute. */
+  sizes?: string
   style?: StyleProp<ImageStyle>
   testID?: string
 }
@@ -78,6 +88,8 @@ export function RemoteImage({
   recyclingKey,
   priority = 'normal',
   size,
+  files,
+  sizes,
   style,
   testID,
 }: Props) {
@@ -91,6 +103,8 @@ export function RemoteImage({
         alt={alt}
         width={size.width}
         height={size.height}
+        srcSet={files}
+        sizes={sizes}
         contentFit="cover"
         loading={priority === 'high' ? 'eager' : 'lazy'}
         fetchPriority={priority === 'high' ? 'high' : undefined}

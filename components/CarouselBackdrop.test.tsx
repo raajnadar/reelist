@@ -1,4 +1,5 @@
-import { Platform } from 'react-native'
+import { Image } from 'expo-image'
+import { PixelRatio, Platform } from 'react-native'
 import { renderWithProviders } from '../lib/test-utils'
 import type { Movie } from '../lib/types'
 import { ContentWidthContext } from '../lib/useContentWidth'
@@ -38,6 +39,19 @@ const staticPage = () =>
     </ContentWidthContext.Provider>,
   )
 
+const livePage = () =>
+  renderWithProviders(
+    <ContentWidthContext.Provider value={400}>
+      <MovieCarousel title="Trending" movies={movies} />
+    </ContentWidthContext.Provider>,
+  )
+
+const layerUris = (screen: ReturnType<typeof livePage>) =>
+  screen
+    .UNSAFE_getAllByType(Image)
+    .filter((image) => image.props.blurRadius)
+    .map((image) => (image.props.source as { uri: string }).uri)
+
 const stillImg = (screen: ReturnType<typeof staticPage>) =>
   screen.UNSAFE_root.findAll(
     (node) =>
@@ -71,6 +85,40 @@ describe('on the web', () => {
       filter: 'blur(48px)',
     })
   })
+
+  // Two files of one poster would be two downloads for the largest element of
+  // the page.
+  it('lists the same files for the blurred img as for the card', () => {
+    const screen = staticPage()
+    const [still] = stillImg(screen)
+    const [card] = screen.UNSAFE_root.findAll(
+      (node) => node.type === 'img' && node.props['data-testid'] === 'carousel-poster',
+    )
+
+    expect(still.props.srcSet).toContain('w342/verity.jpg 342w')
+    expect(still.props.srcSet).toBe(card.props.srcSet)
+    expect(still.props.sizes).toBe(card.props.sizes)
+  })
+
+  it.each([
+    [1, 'w342'],
+    [1.25, 'w500'],
+    [2, 'w500'],
+    [3, 'w500'],
+  ])('blurs the file of the card at a pixel density of %s', (density, size) => {
+    jest.spyOn(PixelRatio, 'get').mockReturnValue(density)
+
+    expect(layerUris(livePage())).toContain(
+      `https://image.tmdb.org/t/p/${size}/verity.jpg`,
+    )
+  })
+})
+
+it('blurs the w500 file on native, which the card has already loaded', () => {
+  jest.spyOn(PixelRatio, 'get').mockReturnValue(1)
+
+  expect(layerUris(livePage())).toContain('https://image.tmdb.org/t/p/w500/verity.jpg')
+  jest.restoreAllMocks()
 })
 
 it('draws no still layer on native', () => {
