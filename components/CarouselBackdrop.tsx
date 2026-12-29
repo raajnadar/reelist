@@ -8,7 +8,7 @@ import {
   CAROUSEL_POSTER_SIZES,
   CAROUSEL_W500_DENSITY,
   POSTER_W500,
-  carouselPosterFiles,
+  largePosterFiles,
   posterUrl,
 } from '../lib/images'
 import type { Movie } from '../lib/types'
@@ -145,7 +145,7 @@ function BackdropStill({ movie }: { movie: Movie }) {
       alt=""
       width={POSTER_W500.width}
       height={POSTER_W500.height}
-      srcSet={carouselPosterFiles(movie.poster_path)}
+      srcSet={largePosterFiles(movie.poster_path)}
       sizes={CAROUSEL_POSTER_SIZES}
       loading="eager"
       style={[styles.picture, styles.stillPicture]}

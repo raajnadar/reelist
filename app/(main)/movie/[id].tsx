@@ -90,6 +90,16 @@ export async function generateMetadata(_request: unknown, params: { id: string }
  */
 const MAX_BODY_WIDTH = 1100
 
+/** The width of the poster beside the title, below `expanded` and from it up. */
+const POSTER_WIDTH = { compact: 112, expanded: 200 }
+
+/**
+ * The same widths as CSS. The static page has no window, so a value from
+ * `useBreakpointValue` would change on hydration, and the browser would then
+ * download a second file.
+ */
+const POSTER_SIZES = `(min-width: 840px) ${POSTER_WIDTH.expanded}px, ${POSTER_WIDTH.compact}px`
+
 /**
  * The backdrop height, as a fraction of the content width.
  *
@@ -216,7 +226,7 @@ export default function MovieScreen() {
   const heroHeight = Math.min(width * heroAspect, height * HERO_HEIGHT_SHARE)
   const heroFrame = windowWidth > 0 ? heroHeight : SERVER_HERO_HEIGHT
 
-  const posterWidth = wide ? 200 : 112
+  const posterWidth = wide ? POSTER_WIDTH.expanded : POSTER_WIDTH.compact
 
   /**
    * How far the poster rides up over the backdrop.
@@ -359,7 +369,12 @@ export default function MovieScreen() {
                 component of its own.
               */}
                 <Stagger interval={STAGGER_INTERVAL}>
-                  <DetailIdentity movie={movie} posterWidth={posterWidth} wide={wide} />
+                  <DetailIdentity
+                    movie={movie}
+                    posterWidth={posterWidth}
+                    posterSizes={POSTER_SIZES}
+                    wide={wide}
+                  />
 
                   <DetailActions movie={movie} />
 

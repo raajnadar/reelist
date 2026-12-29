@@ -28,9 +28,9 @@ export const posterUrl = (path: string | null, size: 'w342' | 'w500' = 'w342') =
  * screen.
  *
  * The largest file of each list is the one that a phone always got. A larger
- * one looks a little sharper at three pixels per point, but it has twice the
- * bytes (w342 is about 44 KB, w500 85 KB, and w780 189 KB), and a phone is
- * the screen with the slowest connection.
+ * one looks a little sharper at three pixels per point, but each step up has
+ * about twice the bytes, and a phone is the screen with the slowest
+ * connection.
  */
 const posterFiles = (path: string | null, widths: readonly (185 | 342 | 500)[]) =>
   path
@@ -43,8 +43,8 @@ const posterFiles = (path: string | null, widths: readonly (185 | 342 | 500)[]) 
 /** The files of a poster in a row or a grid. */
 export const cardPosterFiles = (path: string | null) => posterFiles(path, [185, 342])
 
-/** The files of a poster in the carousel, and of the blurred copy behind it. */
-export const carouselPosterFiles = (path: string | null) => posterFiles(path, [342, 500])
+/** The files of a larger poster: in the carousel, and beside the title of a film. */
+export const largePosterFiles = (path: string | null) => posterFiles(path, [342, 500])
 
 /** The pixel density above which `w342` is too small for the widest carousel card, 320 px. */
 export const CAROUSEL_W500_DENSITY = 1.07
@@ -82,8 +82,8 @@ export const heroFiles = (path: string | null): ImageFile[] | undefined =>
  * The `sizes` of the masthead, which spans the window.
  *
  * Below 600 px it names half the width. A phone has three pixels per point, so
- * the full width gives it `w1280`, 219 KB in place of 91 KB, for the picture
- * that is the Largest Contentful Paint of the page.
+ * the full width gives it `w1280`, with about twice the bytes of `w780`, for
+ * the picture that is the Largest Contentful Paint of the page.
  */
 export const HERO_SIZES = '(max-width: 599px) 50vw, 100vw'
 

@@ -4,7 +4,7 @@ import { useTheme } from '@rootnative/core'
 import { Motion, Stagger } from '@rootnative/inertia'
 import { StyleSheet, View } from 'react-native'
 import { ratingLabel, releaseLine } from '../lib/format'
-import { POSTER_W500, posterUrl } from '../lib/images'
+import { POSTER_W500, largePosterFiles, posterUrl } from '../lib/images'
 import { STAGGER_INTERVAL } from '../lib/motion'
 import type { MovieDetail } from '../lib/types'
 import { useServerPainted } from '../lib/useServerPainted'
@@ -22,11 +22,13 @@ import { RemoteImage } from './RemoteImage'
 type Props = {
   movie: MovieDetail
   posterWidth: number
+  /** `posterWidth` for each window, as the HTML `sizes` attribute. */
+  posterSizes: string
   /** The wide arrangement, from the `expanded` breakpoint up. */
   wide: boolean
 }
 
-export function DetailIdentity({ movie, posterWidth, wide }: Props) {
+export function DetailIdentity({ movie, posterWidth, posterSizes, wide }: Props) {
   const theme = useTheme()
   const poster = posterUrl(movie.poster_path, 'w500')
   const rating = ratingLabel(movie.vote_average)
@@ -57,6 +59,10 @@ export function DetailIdentity({ movie, posterWidth, wide }: Props) {
           recyclingKey={String(movie.id)}
           priority="high"
           size={POSTER_W500}
+          // With no backdrop, the masthead shows the w500 poster. This one then
+          // keeps that file, so the browser downloads one.
+          files={movie.backdrop_path ? largePosterFiles(movie.poster_path) : undefined}
+          sizes={posterSizes}
           style={[
             styles.poster,
             {

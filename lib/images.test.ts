@@ -1,7 +1,7 @@
 import {
   backdropUrl,
   cardPosterFiles,
-  carouselPosterFiles,
+  largePosterFiles,
   heroFiles,
   logoUrl,
   posterUrl,
@@ -39,7 +39,7 @@ describe('backdropUrl', () => {
 describe('the file lists for srcset', () => {
   it.each([
     ['a card', cardPosterFiles, [185, 342]],
-    ['the carousel', carouselPosterFiles, [342, 500]],
+    ['a larger poster', largePosterFiles, [342, 500]],
     ['the masthead', heroFiles, [780, 1280]],
   ])('gives %s one URL for each width', (_name, files, widths) => {
     expect(files('/abc.jpg')).toEqual(

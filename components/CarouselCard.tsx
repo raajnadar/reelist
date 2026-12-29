@@ -23,7 +23,7 @@ import { RemoteImage } from './RemoteImage'
 import {
   CAROUSEL_POSTER_SIZES,
   POSTER_W500,
-  carouselPosterFiles,
+  largePosterFiles,
   posterUrl,
 } from '../lib/images'
 import type { Movie } from '../lib/types'
@@ -285,7 +285,7 @@ export const CarouselCard = memo(function CarouselCard({
                     // so its posters are the ones worth downloading first.
                     priority="high"
                     size={POSTER_W500}
-                    files={carouselPosterFiles(movie.poster_path)}
+                    files={largePosterFiles(movie.poster_path)}
                     sizes={CAROUSEL_POSTER_SIZES}
                     style={styles.picture}
                   />
@@ -334,7 +334,7 @@ export function CarouselStill({ movie, width }: { movie: Movie; width: Dimension
                 recyclingKey={String(movie.id)}
                 priority="high"
                 size={POSTER_W500}
-                files={carouselPosterFiles(movie.poster_path)}
+                files={largePosterFiles(movie.poster_path)}
                 sizes={CAROUSEL_POSTER_SIZES}
                 style={styles.picture}
               />
