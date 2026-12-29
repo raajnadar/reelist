@@ -3,6 +3,7 @@ import { cancelAnimation } from '@rootnative/inertia/reanimated'
 import { useIsFocused } from 'expo-router'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { AUTOPLAY_MS, transitions } from './motion'
+import { useHydrating } from './useHydrating'
 
 /**
  * Moves a carousel on by itself, one film each AUTOPLAY_MS.
@@ -29,6 +30,7 @@ import { AUTOPLAY_MS, transitions } from './motion'
  */
 export function useAutoplay(available: boolean, active: number, advance: () => void) {
   const reduceMotion = useShouldReduceMotion()
+  const hydrating = useHydrating()
   const onTop = useIsFocused()
   const [paused, setPaused] = useState(false)
   const [pointer, setPointer] = useState(false)
@@ -37,9 +39,20 @@ export function useAutoplay(available: boolean, active: number, advance: () => v
   const [press, setPress] = useState(false)
   const [moving, setMoving] = useState(false)
 
-  const enabled = available && !reduceMotion
+  // The export server cannot know the setting, so the static page always holds
+  // the pause button. The hydration render draws it too, or React throws the
+  // page away and renders it again. The render after that leaves it out.
+  const enabled = available && (hydrating || !reduceMotion)
   const running =
-    enabled && !paused && onTop && !pointer && !keyboard && !drag && !press && !moving
+    enabled &&
+    !reduceMotion &&
+    !paused &&
+    onTop &&
+    !pointer &&
+    !keyboard &&
+    !drag &&
+    !press &&
+    !moving
   const tick = useEffectEvent(advance)
 
   const progress = useMotionValue(0)
