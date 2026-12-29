@@ -94,6 +94,14 @@ it.each([
   expect(within(screen.getByTestId('about-host')).getByTestId(item)).toBeTruthy()
 })
 
+it('draws the tooltip of the close button in the host of the card', () => {
+  const screen = renderWithProviders(<AboutScreen />)
+
+  fireEvent(screen.getByLabelText('Close'), 'longPress')
+
+  expect(within(screen.getByTestId('about-host')).getByText('Close')).toBeTruthy()
+})
+
 it('sets the language the reader wants films in first', () => {
   const screen = renderWithProviders(<AboutScreen />)
 

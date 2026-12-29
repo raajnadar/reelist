@@ -69,9 +69,9 @@ const MAX_HEIGHT_RATIO = 0.86
 const SCRIM_OPACITY = 0.32
 
 /**
- * The portal host of the card, for its menus. The route is a
- * `transparentModal`, and on iOS the root host is under the modal, so a menu
- * there is out of view.
+ * The portal host of the card, for its menus and the tooltip of its bar. The
+ * route is a `transparentModal`, and on iOS the root host is under the modal,
+ * so an overlay there is out of view.
  */
 const ABOUT_HOST = 'about'
 
@@ -227,6 +227,7 @@ export default function AboutScreen() {
           canGoBack
           navigationIcon="close"
           onBackPress={dismiss}
+          tooltipHostName={ABOUT_HOST}
         />
 
         <Motion.ScrollView
