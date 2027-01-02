@@ -1,4 +1,5 @@
 import { useSnackbar } from '@rootnative/components/snackbar'
+import { track } from './analytics'
 import { shareMovie, type ShareFilm, type ShareState } from './share'
 
 /**
@@ -13,7 +14,10 @@ export function useShareMovie(): (movie: ShareFilm, state?: ShareState) => Promi
 
   return async (movie, state) => {
     const outcome = await shareMovie(movie, state)
-    if (outcome === 'copied') {
+    if (outcome === 'shared') {
+      track('film_shared', { film_id: movie.id, method: 'sheet' })
+    } else if (outcome === 'copied') {
+      track('film_shared', { film_id: movie.id, method: 'copy' })
       snackbar.show({ message: 'Link copied', replace: true })
     } else if (outcome === 'failed') {
       snackbar.show({ message: 'Could not share the link', replace: true })

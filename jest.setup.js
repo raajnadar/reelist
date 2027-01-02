@@ -14,7 +14,7 @@ jest.mock('expo-localization', () => ({
   getLocales: jest.fn(() => [{ languageTag: 'en-US', regionCode: 'US' }]),
 }))
 
-// All seven stores live for the life of the process, and a Jest module registry
+// All eight stores live for the life of the process, and a Jest module registry
 // is shared by every test in a file. Without this, the second render of a screen
 // in one file reads the first render's answer and never calls the mocked API, a
 // film saved by one test is still saved in the next, a theme mode chosen by
@@ -26,6 +26,7 @@ const { resetAppearance } = require('./lib/appearance')
 const { resetRegion } = require('./lib/region')
 const { resetLanguage } = require('./lib/language')
 const { clearSearchOrigin } = require('./lib/searchOrigin')
+const { resetAnalytics } = require('./lib/analytics')
 const AsyncStorage = require('@react-native-async-storage/async-storage')
 
 // lib/tips imports lib/pip and lib/linkPreview, which read their native modules
@@ -45,6 +46,7 @@ beforeEach(async () => {
   tips ??= require('./lib/tips')
   tips.resetTips()
   clearSearchOrigin()
+  resetAnalytics()
   // The mock keeps its own values as well, so the store and the device copy
   // have to be emptied together.
   await AsyncStorage.clear()

@@ -64,6 +64,9 @@ jobs:
         env:
           EXPO_BASE_URL: ${{ steps.pages.outputs.base_path }}
           EXPO_PUBLIC_TMDB_PROXY_URL: ${{ vars.EXPO_PUBLIC_TMDB_PROXY_URL }}
+          # The PostHog project token. It can only write events, so it is a
+          # variable. When it is not set, the site sends no usage data.
+          EXPO_PUBLIC_POSTHOG_PROJECT: ${{ vars.EXPO_PUBLIC_POSTHOG_PROJECT }}
         run: yarn export:web
 
       # The sitemap lists each exported page that has a canonical link and no

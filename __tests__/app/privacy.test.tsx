@@ -32,6 +32,7 @@ it('names each service that receives a request', () => {
 
   for (const title of [
     'The Reelist server',
+    'Usage data',
     'TMDB',
     'YouTube',
     'App updates',

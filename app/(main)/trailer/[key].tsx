@@ -10,6 +10,7 @@ import { StateMessage } from '../../../components/StateMessage'
 import { TrailerPlayer } from '../../../components/TrailerPlayer'
 import { TooltipIconButton } from '../../../components/TooltipIconButton'
 import { PageHead } from '@rootnative/seo/expo-router'
+import { track } from '../../../lib/analytics'
 import { metadataFor, noindexMeta } from '../../../lib/head'
 import { enterPip, pipSupported, setAutoEnterPip, useInPip } from '../../../lib/pip'
 import { ON_STAGE, STAGE } from '../../../lib/stage'
@@ -50,6 +51,10 @@ export default function TrailerScreen() {
    * would put a loading state on a screen that otherwise has none.
    */
   const { key, title } = useLocalSearchParams<{ key: string; title?: string }>()
+
+  useEffect(() => {
+    if (key) track('trailer_opened', { video_key: key })
+  }, [key])
 
   const close = useGoBack()
   // The player is a YouTube frame. While it has the focus, the keys go to the

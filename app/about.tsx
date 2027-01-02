@@ -4,6 +4,7 @@ import { Chip } from '@rootnative/components/chip'
 import { Divider } from '@rootnative/components/divider'
 import { Menu } from '@rootnative/components/menu'
 import { PortalHost } from '@rootnative/components/portal'
+import { Switch } from '@rootnative/components/switch'
 import { Typography } from '@rootnative/components/typography'
 import componentsPackage from '@rootnative/components/package.json'
 import { PageHead } from '@rootnative/seo/expo-router'
@@ -22,6 +23,11 @@ import type { ReactNode } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { TmdbLogo } from '../components/TmdbLogo'
+import {
+  analyticsConfigured,
+  setAnalyticsEnabled,
+  useAnalyticsPreference,
+} from '../lib/analytics'
 import { setMode, useAppearance } from '../lib/appearance'
 import { haptic } from '../lib/haptics'
 import { LANGUAGE_OPTIONS, languageName, setLanguage, useLanguage } from '../lib/language'
@@ -130,6 +136,7 @@ export default function AboutScreen() {
   const { mode } = useAppearance()
   const region = useRegion()
   const language = useLanguage()
+  const usage = useAnalyticsPreference()
 
   /**
    * The countries the menu offers: the device's own first, then the list.
@@ -404,6 +411,46 @@ export default function AboutScreen() {
               </Motion.View>
 
               {/*
+                Only in a build that has a PostHog project. A switch that
+                changes nothing is worse than no switch.
+              */}
+              {analyticsConfigured() ? (
+                <Motion.View
+                  initial={{ opacity: 0, translateY: 12 }}
+                  animate={{ opacity: 1, translateY: 0 }}
+                  transition="enter"
+                  style={styles.section}
+                >
+                  <Typography variant="titleMedium" style={styles.modesTitle}>
+                    Usage data
+                  </Typography>
+                  <View style={styles.usage}>
+                    <Typography variant="bodyLarge" style={styles.usageLabel}>
+                      Share anonymous usage data
+                    </Typography>
+                    <Switch
+                      value={usage.enabled}
+                      onValueChange={(enabled) => {
+                        haptic('select')
+                        setAnalyticsEnabled(enabled)
+                      }}
+                      accessibilityLabel="Share anonymous usage data"
+                      testID="usage-switch"
+                    />
+                  </View>
+                  <Typography
+                    variant="bodySmall"
+                    color={theme.colors.onSurfaceVariant}
+                    style={styles.note}
+                  >
+                    Reelist counts the screens you open and some actions, such as a save
+                    or a share. It sends no name and no search text. The privacy policy
+                    tells you more.
+                  </Typography>
+                </Motion.View>
+              ) : null}
+
+              {/*
                 The part for a developer. No heading of its own: the app bar
                 already says "About Reelist".
               */}
@@ -595,5 +642,7 @@ const styles = StyleSheet.create({
   packageHead: { flexDirection: 'row', alignItems: 'baseline', gap: 8 },
   tmdbLogo: { alignSelf: 'flex-start', paddingVertical: 8 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  usage: { flexDirection: 'row', alignItems: 'center', gap: 16 },
+  usageLabel: { flex: 1 },
   links: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
 })

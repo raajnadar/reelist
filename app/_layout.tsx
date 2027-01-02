@@ -14,6 +14,7 @@ import { useMemo } from 'react'
 import { StatusBar } from 'expo-status-bar'
 import type { ReactNode } from 'react'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
+import { ScreenTracker } from '../components/ScreenTracker'
 import { UpdateSnackbar } from '../components/UpdateSnackbar'
 import { setMode, useAppearance } from '../lib/appearance'
 import { site } from '../lib/site'
@@ -181,6 +182,7 @@ export default function RootLayout() {
           <PortalHost>
             <SnackbarProvider>
               <UpdateSnackbar />
+              <ScreenTracker />
               <SeoProvider site={site}>
                 {/*
                   No `<main>` here: app/(main)/_layout.tsx draws it inside the

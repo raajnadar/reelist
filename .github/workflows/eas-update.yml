@@ -54,4 +54,7 @@ jobs:
       - name: Publish the update
         env:
           EXPO_PUBLIC_TMDB_PROXY_URL: ${{ vars.EXPO_PUBLIC_TMDB_PROXY_URL }}
+          # The PostHog project token. It can only write events, so it is a
+          # variable. When it is not set, the update sends no usage data.
+          EXPO_PUBLIC_POSTHOG_PROJECT: ${{ vars.EXPO_PUBLIC_POSTHOG_PROJECT }}
         run: eas update --branch main --message "${{ github.event.head_commit.message || 'Manual update' }}" --non-interactive

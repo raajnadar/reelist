@@ -15,6 +15,7 @@ import { PosterGrid } from '../components/PosterGrid'
 import { TooltipIconButton } from '../components/TooltipIconButton'
 import { PageHead } from '@rootnative/seo/expo-router'
 import { metadataFor, noindexMeta } from '../lib/head'
+import { track } from '../lib/analytics'
 import { haptic } from '../lib/haptics'
 import { searchMovies } from '../lib/api'
 import { GRID_GAP, GRID_PADDING } from '../lib/grid'
@@ -173,6 +174,12 @@ function SearchScreen() {
   // the opening prompt: both show an empty grid, so a count of zero cannot
   // tell them apart.
   const searched = search.data !== null
+
+  // One event for each answer, with the count only. The search text stays out.
+  const answer = search.data
+  useEffect(() => {
+    if (answer) track('search_performed', { results: answer.results.length })
+  }, [answer])
 
   const dismiss = useGoBack()
   useWebKey('Escape', dismiss)

@@ -1,9 +1,11 @@
+import AsyncStorage from '@react-native-async-storage/async-storage'
 import { act, fireEvent, waitFor, within } from '@testing-library/react-native'
 import componentsPackage from '@rootnative/components/package.json'
 import corePackage from '@rootnative/core/package.json'
 import inertiaPackage from '@rootnative/inertia/package.json'
 import { Linking } from 'react-native'
 import AboutScreen from '../../app/about'
+import { STORAGE_KEY as ANALYTICS_KEY } from '../../lib/analytics'
 import { useAppearance } from '../../lib/appearance'
 import { useLanguage } from '../../lib/language'
 import { useRegion } from '../../lib/region'
@@ -323,4 +325,29 @@ it('ticks on a new theme, and not on the one already picked', () => {
     fireEvent.press(screen.getByTestId('mode-dark'))
   })
   expect(mockHaptic).toHaveBeenCalledTimes(1)
+})
+
+describe('the usage data switch', () => {
+  afterEach(() => {
+    delete process.env.EXPO_PUBLIC_POSTHOG_PROJECT
+  })
+
+  it('is not there in a build with no PostHog project', () => {
+    const screen = renderWithProviders(<AboutScreen />)
+
+    expect(screen.queryByTestId('usage-switch')).toBeNull()
+  })
+
+  it('turns the usage data off in the store the app reads', async () => {
+    process.env.EXPO_PUBLIC_POSTHOG_PROJECT = 'phc_test'
+    const screen = renderWithProviders(<AboutScreen />)
+
+    act(() => {
+      fireEvent.press(screen.getByTestId('usage-switch'))
+    })
+
+    await waitFor(async () =>
+      expect(await AsyncStorage.getItem(ANALYTICS_KEY)).toBe('{"enabled":false}'),
+    )
+  })
 })

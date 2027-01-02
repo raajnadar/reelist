@@ -3,6 +3,7 @@ import { Divider } from '@rootnative/components/divider'
 import { Menu } from '@rootnative/components/menu'
 import { useSnackbar } from '@rootnative/components/snackbar'
 import { Linking } from 'react-native'
+import { track } from '../lib/analytics'
 import {
   copyMovieLink,
   copyShareMessage,
@@ -35,6 +36,7 @@ export function ShareButton({ movie }: { movie: MovieDetail }) {
 
   const copy = async () => {
     const copied = await copyMovieLink(movie)
+    if (copied) track('film_shared', { film_id: movie.id, method: 'copy' })
     snackbar.show({
       message: copied ? 'Link copied' : 'Could not copy the link',
       replace: true,
@@ -43,6 +45,7 @@ export function ShareButton({ movie }: { movie: MovieDetail }) {
 
   const copyMessage = async () => {
     const copied = await copyShareMessage(movie, state)
+    if (copied) track('film_shared', { film_id: movie.id, method: 'copy' })
     snackbar.show({
       message: copied ? 'Message copied' : 'Could not copy the message',
       replace: true,
@@ -82,7 +85,10 @@ export function ShareButton({ movie }: { movie: MovieDetail }) {
           key={target.id}
           label={target.label}
           leadingIcon={target.icon}
-          onPress={() => Linking.openURL(target.url)}
+          onPress={() => {
+            track('film_shared', { film_id: movie.id, method: 'site' })
+            void Linking.openURL(target.url)
+          }}
         />
       ))}
     </Menu>

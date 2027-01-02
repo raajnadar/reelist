@@ -1,5 +1,6 @@
 import { useSnackbar } from '@rootnative/components/snackbar'
 import { useRouter } from 'expo-router'
+import { track } from './analytics'
 import { haptic } from './haptics'
 import type { Movie } from './types'
 import { undoSnackbar } from './undo'
@@ -28,6 +29,7 @@ export function useToggleSaved(
   const toggle = () => {
     toggleSaved(movie)
     haptic(saved ? 'unsave' : 'save')
+    track(saved ? 'film_removed' : 'film_saved', { film_id: movie.id })
 
     // Both directions report, so a save and an unsave read the same. A save
     // has nothing to undo, so its action opens the list it went into. See

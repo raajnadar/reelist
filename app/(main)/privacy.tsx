@@ -23,7 +23,7 @@ const MAX_WIDTH = 640
  * so a change to what the app sends must change the text and this date
  * together.
  */
-const UPDATED = '20 October 2026'
+const UPDATED = '30 December 2026'
 
 type Source = { label: string; url: Href }
 
@@ -42,7 +42,8 @@ const PARTS: Part[] = [
       [
         'Reelist has no accounts. You do not sign in.',
         'Reelist shows no ads.',
-        'Reelist uses no analytics and no crash reporting.',
+        'Reelist counts how people use it, with no name and no account. You can turn this off.',
+        'Reelist uses no crash reporting, and it does not record your screen.',
         'Your watchlist and your settings stay on your device.',
         'Reelist does not sell data, and it does not share data for advertising.',
       ],
@@ -57,6 +58,8 @@ const PARTS: Part[] = [
         'Your choice of light, dark, or system appearance.',
         'Your preferred film language.',
         'The country for the streaming services, if you choose one.',
+        'Your choice for the usage data.',
+        'In the Android app and the iOS app only: a random number for the usage data, and the usage data that the app did not send yet.',
       ],
       'Reelist reads the country from your device settings to show the streaming services for that country. This country does not leave your device.',
       'To delete these items, clear the watchlist in the app, or uninstall the app. On the web, clear the site data in your browser.',
@@ -74,6 +77,27 @@ const PARTS: Part[] = [
     sources: [
       { label: 'Vercel privacy policy', url: 'https://vercel.com/legal/privacy-policy' },
     ],
+  },
+  {
+    title: 'Usage data',
+    body: [
+      'Reelist sends anonymous usage data to PostHog, an analytics service. The data shows which screens and which functions people use. PostHog keeps the data on servers in the European Union.',
+      'Reelist sends these items:',
+      [
+        'Each screen that you open, with its address. The address of a film page contains the film number.',
+        'Each search, with the number of results. Reelist does not send your search text.',
+        'Each film that you save to the watchlist or remove from it, with the film number.',
+        'Each film that you share, with the film number. Reelist does not send where you share it.',
+        'Each trailer that you open, with the video number.',
+        'The type of your device, its operating system, the screen size, your language, and your time zone.',
+        'In the Android app and the iOS app: the times when the app opens and goes to the background.',
+        'On the web: your browser, and the site that sent you to Reelist.',
+      ],
+      'The data contains no name and no email address, because Reelist has no accounts. In the Android app and the iOS app, a random number identifies the installation. On the web, a random number identifies one visit. Reelist does not keep that number in your browser, and it sets no cookie.',
+      'PostHog receives your IP address with each request. Reelist tells PostHog not to find your location from it.',
+      'To stop the usage data, open About Reelist and turn off "Share anonymous usage data".',
+    ],
+    sources: [{ label: 'PostHog privacy policy', url: 'https://posthog.com/privacy' }],
   },
   {
     title: 'TMDB',

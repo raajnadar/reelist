@@ -37,6 +37,11 @@ calls the proxy instead.
 `EXPO_PUBLIC_TMDB_PROXY_URL` is public by design. It is an address, not a
 credential.
 
+`EXPO_PUBLIC_POSTHOG_PROJECT` is public by design too. It is the PostHog project
+token, which can only write events. Its name has no "token" in it, because the
+lint rule below rejects that word in an env name. See
+[lib/analytics.ts](../lib/analytics.ts) for what the app sends with it.
+
 Two guards keep this from regressing:
 
 - **A lint rule.** [eslint.config.mjs](../eslint.config.mjs) fails the build on

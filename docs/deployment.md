@@ -134,7 +134,23 @@ Eight steps need a web interface or an account login:
    npx eas env:set --name EXPO_PUBLIC_TMDB_PROXY_URL --value <proxy URL> --visibility plaintext --environment production --environment preview
    ```
 
-8. **Give EAS a Google service account key.** Create the account and give it
+8. **Add the PostHog project, if you want usage data.** Copy the project token
+   (`phc_...`) from the settings of your PostHog project. Add it as the
+   `EXPO_PUBLIC_POSTHOG_PROJECT` variable on the **Variables** tab, and add it
+   to EAS. The token can only write events, so it is public by design. Without
+   it, the app sends no usage data and the about screen shows no switch. The
+   host is EU Cloud. For a different host, set `EXPO_PUBLIC_POSTHOG_HOST` in
+   the same places.
+
+   ```bash
+   npx eas env:set --name EXPO_PUBLIC_POSTHOG_PROJECT --value <project token> --visibility plaintext --environment production --environment preview
+   ```
+
+   Before the first release that has the token, change the Data safety answers
+   in Play Console. The app then collects **App activity → App interactions**
+   and one more **Device or other ID**, both for Analytics.
+
+9. **Give EAS a Google service account key.** Create the account and give it
    access to the app in Play Console, as
    [expo.fyi/creating-google-service-account](https://expo.fyi/creating-google-service-account)
    shows. Upload its JSON key with `npx eas credentials --platform android`,
